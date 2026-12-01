@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#FFFDF6" />
+  <meta name="description" content="오늘의 마음을 날씨처럼 기록하는 감정 다이어리, MoodOn." />
+  <title>MoodOn — 마음의 계절을 기록하다</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="code.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="MoodOn 홈" data-nav="home">
+        <span class="brand-mark" aria-hidden="true">m</span>
+        <span class="brand-copy">
+          <strong>MoodOn</strong>
+          <small>A LITTLE WARMTH IN EVERY FEELING</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="주요 메뉴">
+        <button class="nav-link is-active" type="button" data-nav="home">Home</button>
+        <button class="nav-link" type="button" data-nav="calendar">Calendar</button>
+        <button class="nav-link" type="button" data-nav="summary">Summary</button>
+        <button class="nav-link" type="button" data-nav="settings">Settings</button>
+      </nav>
+
+      <div class="top-actions">
+        <span class="local-save"><span class="status-dot"></span> 이 기기에 저장 중</span>
+        <button class="button button-primary" id="addEntryButton" type="button">
+          <span class="button-plus" aria-hidden="true">＋</span> 오늘의 마음 기록
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <aside class="sidebar">
+        <div class="sidebar-intro">
+          <p class="eyebrow">YOUR PERSONAL SPACE</p>
+          <h1>마음의 계절을<br />기록해요<span class="title-period">.</span></h1>
+          <p class="intro-copy">매일 조금씩 달라지는 마음,<br />날씨처럼 가볍게 남겨보세요.</p>
+        </div>
+
+        <section class="mini-calendar-card" aria-label="작은 월간 캘린더">
+          <div class="mini-card-heading">
+            <div>
+              <p class="eyebrow">MONTHLY VIEW</p>
+              <h2 id="miniMonthTitle">2026년 11월</h2>
+            </div>
+            <div class="icon-actions">
+              <button class="icon-button" type="button" id="miniPrevMonth" aria-label="이전 달">‹</button>
+              <button class="icon-button" type="button" id="miniNextMonth" aria-label="다음 달">›</button>
+            </div>
+          </div>
+          <div class="mini-weekdays" aria-hidden="true">
+            <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+          </div>
+          <div class="mini-grid" id="miniCalendar"></div>
+          <div class="mini-legend">
+            <span><i class="legend-dot legend-recorded"></i> 기록한 날</span>
+            <span><i class="legend-dot legend-selected"></i> 선택한 날</span>
+          </div>
+          <button class="text-button" id="goTodayButton" type="button">오늘로 이동 <span aria-hidden="true">↗</span></button>
+        </section>
+
+        <section class="reminder-card">
+          <div class="reminder-icon" aria-hidden="true">✳</div>
+          <div>
+            <p class="eyebrow">A LITTLE REMINDER</p>
+            <p class="reminder-quote">모든 계절의 마음이<br />그대로 소중해요.</p>
+          </div>
+        </section>
+
+        <div class="sidebar-footer">
+          <span><i class="footer-dot"></i> 나만의 작은 마음 기록 공간</span>
+          <span>© 2026 MoodOn</span>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <section class="content-panel page-panel home-panel is-visible" id="homePage" aria-labelledby="homeTitle">
+          <div class="home-welcome"><div><p class="eyebrow">A LITTLE SPACE FOR YOURSELF</p><h2 class="page-title" id="homeTitle">오늘 마음은 어떤 계절인가요?</h2><p class="panel-subtitle">좋은 날도, 조금 흐린 날도 있는 그대로 기록해 보세요.</p></div><div class="home-season-mark" aria-hidden="true">☀️</div></div>
+          <div class="home-grid">
+            <section class="home-today-card"><div class="home-card-heading"><div><p class="eyebrow">TODAY'S MOOD</p><h3>오늘의 마음</h3></div><span class="home-date" id="homeTodayDate"></span></div><div class="home-today-content" id="homeTodayContent"></div><button class="button button-primary home-record-button" id="homeRecordButton" type="button">오늘의 마음 기록하기 →</button></section>
+            <section class="home-stats-card"><p class="eyebrow">YOUR LITTLE JOURNEY</p><h3>마음 기록 현황</h3><div class="home-stat-line"><span>이번 달 기록한 날</span><strong id="homeMonthCount">0일</strong></div><div class="home-stat-line"><span>가장 자주 만난 날씨</span><strong id="homeTopMood">아직 기록 전</strong></div><div class="home-stat-line"><span>최근 기록</span><strong id="homeLastDate">-</strong></div><button class="text-button" type="button" data-nav="summary">나의 마음 리포트 보기 →</button></section>
+          </div>
+          <section class="home-recent-section"><div class="home-section-heading"><div><p class="eyebrow">LITTLE MOMENTS</p><h3>최근 마음 기록</h3></div><button class="small-text-button" type="button" data-nav="calendar">캘린더 전체 보기 →</button></div><div class="home-recent-list" id="homeRecentList"></div></section>
+          <div class="home-quote"><span aria-hidden="true">✳</span><p>마음에도 저마다의 계절이 있어요. 오늘의 나를 다정하게 바라봐 주세요.</p></div>
+        </section>
+
+        <section class="content-panel page-panel" id="calendarPage" aria-labelledby="calendarTitle">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR MONTH AT A GLANCE</p>
+              <h2 class="page-title" id="calendarTitle">2026년 11월</h2>
+              <p class="panel-subtitle">하루의 기분을 모아, 이번 달의 마음을 살펴보세요.</p>
+            </div>
+            <div class="panel-actions">
+              <div class="icon-actions month-actions">
+                <button class="icon-button" type="button" id="prevMonth" aria-label="이전 달">‹</button>
+                <button class="icon-button" type="button" id="nextMonth" aria-label="다음 달">›</button>
+              </div>
+              <button class="button button-dark" type="button" id="saveMonthButton"><span aria-hidden="true">↓</span> 기록 백업</button>
+            </div>
+          </div>
+
+          <div class="calendar-weekdays" aria-hidden="true">
+            <span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span><span>SUN</span>
+          </div>
+          <div class="calendar-grid" id="calendarGrid" aria-label="월간 감정 캘린더"></div>
+          <p class="calendar-hint">날짜를 선택하면 그날의 마음을 기록하거나 수정할 수 있어요.</p>
+        </section>
+
+        <section class="content-panel page-panel entry-view-panel" id="entryPage" aria-labelledby="entryViewTitle" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">A MOMENT WITH MYSELF</p>
+              <h2 class="page-title" id="entryViewTitle"></h2>
+              <p class="panel-subtitle" id="entryViewSubtitle"></p>
+            </div>
+            <div class="panel-actions">
+              <button class="button button-outline" type="button" id="entryBackButton">← 캘린더로</button>
+              <button class="button button-primary" type="button" id="entryEditButton">기록 수정</button>
+            </div>
+          </div>
+          <div class="entry-view-body" id="entryViewBody"></div>
+          <div class="entry-view-footer">
+            <button class="button button-danger" type="button" id="entryDeleteButton">기록 삭제</button>
+            <div class="entry-view-nav">
+              <button class="button button-outline" type="button" id="entryPrevButton">← 이전 기록</button>
+              <button class="button button-outline" type="button" id="entryNextButton">다음 기록 →</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="content-panel page-panel" id="summaryPage" aria-labelledby="summaryTitle" hidden>
+          <div class="panel-heading summary-heading">
+            <div>
+              <p class="eyebrow">A SMALL LOOK BACK</p>
+              <h2 class="page-title" id="summaryTitle">이번 달 마음 리포트</h2>
+              <p class="panel-subtitle" id="summarySubtitle">기록이 쌓이면 나의 마음 흐름이 보여요.</p>
+            </div>
+            <div class="icon-actions month-actions">
+              <button class="icon-button" type="button" id="summaryPrevMonth" aria-label="이전 달">‹</button>
+              <button class="icon-button" type="button" id="summaryNextMonth" aria-label="다음 달">›</button>
+            </div>
+          </div>
+
+          <div class="stat-grid" id="statsGrid"></div>
+          <div class="report-grid">
+            <section class="report-card">
+              <div class="report-card-heading">
+                <div><p class="eyebrow">MOOD DISTRIBUTION</p><h3>이번 달 마음 날씨</h3></div>
+              </div>
+              <div class="mood-distribution" id="moodDistribution"></div>
+            </section>
+            <section class="report-card keyword-card">
+              <p class="eyebrow">OFTEN SELECTED</p>
+              <h3>자주 만난 감정</h3>
+              <div class="keyword-cloud" id="keywordCloud"></div>
+            </section>
+          </div>
+          <section class="report-card recent-card">
+            <div class="report-card-heading"><div><p class="eyebrow">RECENT NOTES</p><h3>최근 마음 기록</h3></div><button class="small-text-button" type="button" data-nav="calendar">캘린더 보기 →</button></div>
+            <div class="recent-list" id="recentList"></div>
+          </section>
+        </section>
+
+        <section class="content-panel page-panel settings-panel" id="settingsPage" aria-labelledby="settingsTitle" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">YOUR SPACE, YOUR WAY</p>
+              <h2 class="page-title" id="settingsTitle">기록 설정</h2>
+              <p class="panel-subtitle">MoodOn의 기록은 현재 사용 중인 브라우저에 저장돼요.</p>
+            </div>
+          </div>
+          <section class="settings-card">
+            <div class="settings-icon">↧</div>
+            <div class="settings-copy"><h3>내 기록 백업하기</h3><p>감정 기록을 JSON 파일로 내려받아 보관할 수 있어요.</p></div>
+            <button class="button button-outline" id="exportButton" type="button">백업 파일 다운로드</button>
+          </section>
+          <section class="settings-card">
+            <div class="settings-icon">↥</div>
+            <div class="settings-copy"><h3>백업 파일 불러오기</h3><p>MoodOn에서 내려받은 JSON 백업 파일로 기록을 복원할 수 있어요. 기존 기록과 합치거나 백업으로 교체할 수 있어요.</p></div>
+            <button class="button button-outline" id="importButton" type="button">백업 파일 선택</button>
+            <input type="file" id="importFile" accept="application/json,.json" hidden />
+          </section>
+          <section class="settings-card">
+            <div class="settings-icon">▦</div>
+            <div class="settings-copy"><h3>저장 위치 안내</h3><p>기록은 이 브라우저의 localStorage에 저장됩니다. 브라우저 데이터 삭제 또는 다른 기기 사용 시 기록이 유지되지 않을 수 있어요.</p></div>
+            <span class="settings-tag">로그인 없음</span>
+          </section>
+          <section class="settings-card danger-card">
+            <div class="settings-icon">!</div>
+            <div class="settings-copy"><h3>모든 기록 삭제</h3><p>저장된 감정 기록을 이 브라우저에서 모두 삭제합니다. 삭제한 기록은 복구할 수 없어요.</p></div>
+            <button class="button button-danger" id="clearDataButton" type="button">전체 기록 삭제</button>
+          </section>
+          <p class="privacy-note">MoodOn은 첫 번째 버전에서 서버나 계정에 기록을 전송하지 않습니다. 단, 이 저장 방식은 암호화된 보관함이 아니므로 민감한 개인정보는 작성하지 않는 것을 권장해요.</p>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <dialog class="entry-dialog" id="entryDialog" aria-labelledby="dialogTitle">
+    <form id="entryForm">
+      <div class="dialog-header">
+        <div><p class="eyebrow">A MOMENT WITH MYSELF</p><h2 id="dialogTitle">오늘의 마음 기록</h2></div>
+        <button class="dialog-close" type="button" id="closeDialogButton" aria-label="닫기">×</button>
+      </div>
+      <div class="field-group date-group">
+        <span class="field-label" id="entryDateLabel">기록 날짜</span>
+        <div class="date-field" id="dateField">
+          <input id="entryDate" name="date" type="hidden" />
+          <button class="field-control date-trigger" id="dateButton" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="datePopover" aria-labelledby="entryDateLabel dateButtonText">
+            <svg class="date-trigger-icon" viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4.5" width="14" height="12" rx="3"/><path d="M3 8.5h14M7 2.8v3.2M13 2.8v3.2"/></svg>
+            <span class="field-control-text" id="dateButtonText"></span>
+            <span class="select-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="date-popover" id="datePopover" role="dialog" aria-label="날짜 선택" hidden>
+            <div class="date-popover-head">
+              <strong id="pickerTitle"></strong>
+              <div class="icon-actions">
+                <button class="icon-button" type="button" id="pickerPrev" aria-label="이전 달">‹</button>
+                <button class="icon-button" type="button" id="pickerNext" aria-label="다음 달">›</button>
+              </div>
+            </div>
+            <div class="mini-weekdays" aria-hidden="true"><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span></div>
+            <div class="mini-grid" id="pickerGrid"></div>
+            <button class="text-button" type="button" id="pickerToday">오늘 선택</button>
+          </div>
+        </div>
+        <p class="date-notice" id="dateNotice" role="status" hidden>
+          <span>이 날짜에는 이미 기록이 있어요. 그대로 저장하면 덮어쓰게 돼요.</span>
+          <button class="notice-action" type="button" id="loadExistingButton">기록 불러오기</button>
+        </p>
+      </div>
+
+      <fieldset class="mood-fieldset">
+        <legend class="field-label">오늘의 마음 날씨 <span class="required-mark">*</span></legend>
+        <div class="weather-options" id="weatherOptions">
+          <button class="weather-option" type="button" data-weather="sunny" aria-pressed="false"><span>☀️</span><small>맑음</small></button>
+          <button class="weather-option" type="button" data-weather="partly" aria-pressed="false"><span>🌤️</span><small>구름 조금</small></button>
+          <button class="weather-option" type="button" data-weather="cloudy" aria-pressed="false"><span>☁️</span><small>흐림</small></button>
+          <button class="weather-option" type="button" data-weather="rainy" aria-pressed="false"><span>🌧️</span><small>비</small></button>
+          <button class="weather-option" type="button" data-weather="stormy" aria-pressed="false"><span>⛈️</span><small>천둥</small></button>
+        </div>
+        <p class="field-error" id="weatherError" role="alert" hidden>오늘의 마음 날씨를 하나 선택해 주세요.</p>
+      </fieldset>
+
+      <fieldset class="keyword-fieldset">
+        <legend class="field-label">오늘의 감정 키워드 <span class="field-optional">(여러 개 선택 가능)</span></legend>
+        <div class="keyword-options" id="keywordOptions">
+          <button class="keyword-option" type="button" data-keyword="행복" aria-pressed="false">행복</button>
+          <button class="keyword-option" type="button" data-keyword="설렘" aria-pressed="false">설렘</button>
+          <button class="keyword-option" type="button" data-keyword="평온" aria-pressed="false">평온</button>
+          <button class="keyword-option" type="button" data-keyword="감사" aria-pressed="false">감사</button>
+          <button class="keyword-option" type="button" data-keyword="뿌듯" aria-pressed="false">뿌듯</button>
+          <button class="keyword-option" type="button" data-keyword="피곤" aria-pressed="false">피곤</button>
+          <button class="keyword-option" type="button" data-keyword="불안" aria-pressed="false">불안</button>
+          <button class="keyword-option" type="button" data-keyword="외로움" aria-pressed="false">외로움</button>
+          <button class="keyword-option" type="button" data-keyword="속상함" aria-pressed="false">속상함</button>
+          <button class="keyword-option" type="button" data-keyword="짜증" aria-pressed="false">짜증</button>
+          <button class="keyword-option keyword-option-other" id="otherKeywordButton" type="button" data-other aria-pressed="false" aria-controls="otherKeywordField">기타 +</button>
+        </div>
+        <div class="keyword-other-field" id="otherKeywordField" hidden>
+          <input class="text-input" id="otherKeywordInput" type="text" maxlength="60" autocomplete="off" placeholder="직접 입력해 보세요 (쉼표로 구분, 최대 5개)" aria-label="기타 감정 키워드 직접 입력" />
+        </div>
+      </fieldset>
+
+      <div class="field-group">
+        <label class="field-label" for="entryContent">오늘의 한 장면 <span class="field-optional">(선택)</span></label>
+        <textarea id="entryContent" name="content" rows="4" maxlength="1000" placeholder="오늘 마음에 남은 순간이나 생각을 자유롭게 적어보세요."></textarea>
+        <div class="char-count"><span id="charCount">0</span> / 1000</div>
+      </div>
+
+      <div class="field-group satisfaction-group">
+        <span class="field-label" id="satisfactionLabel">오늘 하루 만족도 <span class="field-optional">(선택)</span></span>
+        <div class="select" id="satisfactionSelect">
+          <input type="hidden" id="satisfaction" name="satisfaction" value="" />
+          <button class="field-control select-trigger" id="satisfactionButton" type="button" aria-haspopup="listbox" aria-expanded="false" aria-controls="satisfactionMenu" aria-labelledby="satisfactionLabel satisfactionValue">
+            <span class="field-control-text is-placeholder" id="satisfactionValue">선택하지 않음</span>
+            <span class="select-chevron" aria-hidden="true"></span>
+          </button>
+          <div class="select-menu" id="satisfactionMenu" role="listbox" aria-labelledby="satisfactionLabel" hidden></div>
+        </div>
+      </div>
+
+      <div class="dialog-footer">
+        <button class="button button-danger button-delete" id="deleteEntryButton" type="button" hidden>기록 삭제</button>
+        <div class="dialog-footer-right">
+          <button class="button button-quiet" id="cancelDialogButton" type="button">취소</button>
+          <button class="button button-primary" type="submit">기록 저장</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <dialog class="entry-dialog import-dialog" id="importDialog" aria-labelledby="importTitle">
+    <form id="importForm">
+      <div class="dialog-header">
+        <div><p class="eyebrow">RESTORE YOUR RECORDS</p><h2 id="importTitle">백업 불러오기</h2></div>
+        <button class="dialog-close" type="button" id="cancelImportButton" aria-label="닫기">×</button>
+      </div>
+      <p class="import-summary" id="importSummary"></p>
+      <fieldset class="import-choices">
+        <legend class="field-label">불러오는 방법</legend>
+        <label class="choice-card">
+          <input type="radio" name="importMode" value="merge" checked />
+          <span><strong>기록 합치기</strong><small>지금 기록은 그대로 두고 백업의 기록을 더해요. 같은 날짜는 더 최근에 수정한 쪽을 남겨요.</small></span>
+        </label>
+        <label class="choice-card choice-card-warn">
+          <input type="radio" name="importMode" value="replace" />
+          <span><strong>백업으로 교체하기</strong><small>지금 저장된 기록을 모두 지우고 백업 파일의 기록만 남겨요.</small></span>
+        </label>
+      </fieldset>
+      <div class="dialog-footer">
+        <div class="dialog-footer-right">
+          <button class="button button-quiet" type="button" id="cancelImportFooter">취소</button>
+          <button class="button button-primary" type="submit" id="importSubmitButton">합쳐서 불러오기</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
